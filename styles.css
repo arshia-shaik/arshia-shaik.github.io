@@ -805,3 +805,10 @@ a.live-item:hover .dim { color: #a1a1aa; }
  .sc-main { grid-template-columns: 1fr; }
  .sc-rows > div { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* case study: single column, screenshot on top (no empty white half) */
+.modal-card { grid-template-columns: 1fr !important; width: min(940px, 100%); }
+.modal-media { border-right: 0 !important; border-bottom: 1px solid var(--rule); padding: 18px; }
+.modal-media > * { position: static !important; }
+.modal-shot { max-height: 52vh; }
+.modal-copy { padding: 28px 32px 34px; }
