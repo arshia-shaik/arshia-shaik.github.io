@@ -1,44 +1,29 @@
-/* ─── SKILLS, the stack ────────────────────────────────────────────────────
- Six clusters. Each cluster has:
- - depth (0..1), how confidently you'd ship something with it
- - recency (0..1), how recently you've used it
- - items , array of skill names rendered as stickers
- - hot , subset of items that highlight in lime ("currently using")
- To add a new skill: drop it into `items`. To mark it "hot": also add to `hot`.
- To add a new cluster: copy any block and rename the key.
+/* ─── SKILLS, grouped as on the resume ─────────────────────────────────────
+ items : skill names
+ hot : subset highlighted as core / daily-use
  ──────────────────────────────────────────────────────────────────────── */
 
 window.PORTFOLIO = window.PORTFOLIO || {};
 
 window.PORTFOLIO.skills = {
- "LLMs & GenAI": {
- depth: 0.94, recency: 0.99,
- items: ["Agentic AI", "Fine-Tuning", "RAG", "LoRA / PEFT", "Prompt Eng.", "LangChain", "OpenAI API", "HuggingFace", "FunctionGemma", "Claude", "Gemini Pro"],
- hot: ["Agentic AI", "LoRA / PEFT", "Claude"],
+ "LLMs & agents": {
+ items: ["Claude / OpenAI / Gemini APIs", "Agents", "Tool calling", "MCP", "RAG", "LangGraph", "LLM-as-judge", "Hallucination detection"],
+ hot: ["Claude / OpenAI / Gemini APIs", "Agents", "RAG"],
  },
- "ML / Deep Learning": {
- depth: 0.9, recency: 0.92,
- items: ["PyTorch", "TensorFlow", "Keras", "Scikit-learn", "Fairlearn", "MediaPipe", "BioGPT", "ClinicalBERT", "OpenCV"],
- hot: ["PyTorch", "Fairlearn"],
+ "ML & post-training": {
+ items: ["PyTorch", "HF Transformers", "PEFT", "TRL", "SFT", "LoRA / QLoRA", "RLHF", "DPO", "vLLM", "scikit-learn", "Fairlearn"],
+ hot: ["PyTorch", "LoRA / QLoRA", "TRL"],
  },
- "Programming": {
- depth: 0.88, recency: 0.95,
- items: ["Python", "JavaScript / TS", "Dart", "Java", "C#", ".NET", "SQL", "HTML / CSS"],
- hot: ["Python", "TypeScript"],
+ "Healthcare AI": {
+ items: ["Clinical NLP", "ClinicalBERT", "BioGPT", "MIMIC-III", "Medical imaging", "FHIR R4", "Fairness evaluation"],
+ hot: ["Clinical NLP", "Fairness evaluation"],
  },
- "Cloud & DevOps": {
- depth: 0.86, recency: 0.8,
- items: ["AWS", "Azure", "GCP", "Docker", "Kubernetes", "Lambda", "SageMaker", "CloudWatch", "EC2 / S3 / RDS", "CI/CD", "GitHub Actions", "GitLab"],
- hot: ["AWS", "Lambda"],
+ "Software": {
+ items: ["Python", "TypeScript", "Java", "SQL", "FastAPI", "Flask", "Spring Boot", "Node.js", "React", "Next.js", "Tailwind", "Flutter", "Electron"],
+ hot: ["Python", "FastAPI", "React"],
  },
- "Full-Stack & Mobile": {
- depth: 0.78, recency: 0.84,
- items: ["React", "Electron", "Flutter", "Unity", "Spring Boot", "Flask", "Firebase", "REST APIs", "Vite", "Tailwind", "Framer Motion"],
- hot: ["Electron", "Flutter"],
- },
- "Data": {
- depth: 0.8, recency: 0.78,
- items: ["SQL", "PostgreSQL", "MongoDB", "Pandas", "NumPy", "MIMIC-III", "GTZAN"],
- hot: ["SQL", "Pandas"],
+ "Cloud & data": {
+ items: ["AWS (EC2, S3, RDS, Lambda, SageMaker)", "GCP", "Azure", "Docker", "Kubernetes", "CI/CD", "PostgreSQL", "Redis", "FAISS", "pgvector"],
+ hot: ["AWS (EC2, S3, RDS, Lambda, SageMaker)", "FAISS"],
  },
 };

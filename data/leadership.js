@@ -26,19 +26,11 @@ window.PORTFOLIO.leadership = [
  cta: "view course",
  },
  {
- mark: "✎",
- type: "TEACHING · KECK",
- role: "Graduate Assistant",
- org: "Keck Medicine of USC",
- when: "2025, present",
- note: "Teach undergraduate students through prevention-education modules, curriculum delivery, classroom support, and assignments.",
- },
- {
  mark: "✦",
  type: "MENTORSHIP · USC",
  role: "Graduation Orientation Leader",
  org: "USC Viterbi · School of Engineering",
- when: "2025, present",
+ when: "2025, 2026",
  note: "Onboarding and peer-mentoring for incoming MSCS cohort.",
  },
  {

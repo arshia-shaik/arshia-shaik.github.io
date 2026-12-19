@@ -1,85 +1,110 @@
-/* ─── EXPERIENCE, paid roles / internships ────────────────────────────────
-   Newest first. Each entry has:
-     slug    : unique short ID (used as React key)
-     role    : title
-     org     : company / department name
-     loc     : city, country
-     mode    : internship · full-time · remote etc.
-     ts/end  : start / end (use "PRESENT" for active roles)
-     class   : short uppercase tag shown on the card header
-     tier    : "ACTIVE" or "COMPLETED" (controls dot pulse)
-     brief   : one-sentence summary in serif italic
-     bullets : array of accomplishment lines
-     stack   : array of tech tags shown at the bottom
-     metrics : array of {k,v} stats shown in the "moved the needle" block
-     logo    : (optional) path to org logo (e.g. "assets/orgs/usc.png")
-                renders a small mark next to the org name on the card
-   To add a new role: copy any block, paste at the TOP of the array, edit.
-   ──────────────────────────────────────────────────────────────────────── */
+/* ─── EXPERIENCE, roles, newest first ─────────────────────────────────────
+ Each entry:
+ slug : unique ID
+ role, org, loc
+ ts / end : "Jul 2026" style dates, end "Present" for current roles
+ current : true for active roles (pulsing dot)
+ brief : one-sentence summary
+ bullets : accomplishment lines
+ stack : tech tags
+ metrics : [{k,v}] stats
+ logo : (optional) assets/orgs/<file>
+ ──────────────────────────────────────────────────────────────────────── */
 
 window.PORTFOLIO = window.PORTFOLIO || {};
 
 window.PORTFOLIO.experiences = [
  {
- slug: "USC-VITERBI-25",
- role: "Graduate Research Assistant",
- org: "USC Viterbi · School of Engineering",
+ slug: "USC-AGENT-26",
+ role: "Graduate Researcher, Agent Learning & Evaluation",
+ org: "University of Southern California",
  loc: "Los Angeles, CA",
- mode: "On-site · 5 mos",
- ts: "2025.01", end: "2025.05",
- class: "RESEARCH · COMPUTER VISION",
- tier: "COMPLETED",
- brief: "Deep learning research on automated diabetic retinopathy detection from retinal fundus images, direct clinical impact.",
+ ts: "Jul 2026", end: "Present",
+ current: true,
+ brief:
+ "Building a way to turn what an agent has learned into something you can measure and check.",
  bullets: [
- "Designed CNN classification pipelines with histogram equalization, green-channel filtering, denoising",
- "Achieved 81% detection accuracy on retinal fundus datasets, reproducible benchmark",
- "Applied CV to a high-stakes medical imaging problem",
+ "Architecting an evaluation framework where an encoder LLM distills an agent's behavior into a compact description, and a frozen decoder must reproduce unseen behavior from that description alone",
+ "Applying RL post-training against the frozen decoder so the encoder and decoder can't collude",
+ "Multi-decoder evaluation to verify the knowledge transfers across different models, not just one",
  ],
- stack: ["Python", "PyTorch", "OpenCV", "CNNs", "Transfer Learning"],
+ stack: ["Python", "PyTorch", "HF Transformers", "TRL", "PEFT", "LoRA", "RL post-training", "Docker", "W&B"],
+ metrics: [
+ { k: "focus", v: "agent eval" },
+ { k: "method", v: "RL post-training" },
+ ],
+ logo: "assets/orgs/usc.png",
+ },
+ {
+ slug: "KECK-25",
+ role: "Graduate Assistant, Software",
+ org: "Keck Medicine of USC",
+ loc: "Los Angeles, CA",
+ ts: "May 2025", end: "May 2026",
+ brief:
+ "Found a repetitive manual workflow among clinical staff and replaced it with a retrieval-augmented LLM tool they adopted.",
+ bullets: [
+ "Identified a repetitive manual workflow among non-technical clinical staff",
+ "Designed a retrieval-augmented LLM tool (FAISS + FastAPI) that generates structured material on demand from an institutional content library",
+ "Owned delivery end to end, from discovery through deployment, and drove adoption by training staff, replacing the manual process",
+ ],
+ stack: ["Python", "Claude / LLM APIs", "RAG", "FAISS", "FastAPI", "Linux"],
+ metrics: [
+ { k: "status", v: "adopted" },
+ { k: "manual process", v: "replaced" },
+ ],
+ logo: "assets/orgs/keck.png",
+ },
+ {
+ slug: "USC-VITERBI-25",
+ role: "Graduate Research Assistant, Diabetic Retinopathy",
+ org: "USC Viterbi School of Engineering",
+ loc: "Los Angeles, CA",
+ ts: "Jan 2025", end: "May 2025",
+ brief:
+ "CNN pipelines for automated diabetic-retinopathy screening on retinal fundus images.",
+ bullets: [
+ "Built CNN screening pipelines on retinal fundus images, reaching 81% accuracy",
+ "Owned preprocessing (histogram equalization, green-channel filtering, denoising) and class-imbalance augmentation",
+ "Patient-level validation to prevent leakage, with the model tuned to prioritize fewer false negatives",
+ ],
+ stack: ["Python", "PyTorch", "TensorFlow", "OpenCV", "scikit-learn"],
  metrics: [{ k: "accuracy", v: "81%" }],
  logo: "assets/orgs/usc.png",
  },
  {
  slug: "TECHM-22",
- role: "SDE Intern",
+ role: "Software Development Engineer Intern",
  org: "Tech Mahindra",
- loc: "Pune, India · Remote",
- mode: "Internship · 3 mos",
- ts: "2022.07", end: "2022.09",
- class: "BACKEND · CLOUD",
- tier: "COMPLETED",
- brief: "Engineered a full-stack web app on Spring Boot + AWS S3 with caching strategies and ML-driven anomaly detection.",
+ loc: "Pune, India",
+ ts: "Jul 2022", end: "Sep 2022",
+ brief: "Spring Boot services on AWS and a SQL schema built for production load.",
  bullets: [
- "Engineered REST APIs with optimized caching → +25% data retrieval efficiency",
- "Designed SQL schema handling 10K+ daily transactions; indexing + normalization → +40% query performance under production load",
- "Built an intelligent data orchestration framework synchronizing real-time writes across AWS S3 and SQL, with ML-driven validation to flag anomalies during ingestion",
+ "Built Spring Boot services on AWS with caching, making data retrieval 25% faster",
+ "Designed a SQL schema for 10,000+ daily transactions, making queries 40% faster",
  ],
- stack: ["Java", "Spring Boot", "AWS S3", "SQL", "REST"],
+ stack: ["Java", "Spring Boot", "AWS", "SQL"],
  metrics: [
- { k: "cache speed", v: "+25%" },
- { k: "query perf", v: "+40%" },
+ { k: "retrieval", v: "+25%" },
+ { k: "queries", v: "+40%" },
  { k: "daily tx", v: "10K+" },
  ],
  logo: "assets/orgs/techm.png",
  },
  {
- slug: "MLP-22",
+ slug: "RIZEE-22",
  role: "Cloud Intern",
- org: "MyLearning Plus Pvt Ltd",
+ org: "MyLearning Plus (RIZEE)",
  loc: "Hyderabad, India",
- mode: "Internship · 2 mos",
- ts: "2022.04", end: "2022.05",
- class: "CLOUD · MIGRATION",
- tier: "COMPLETED",
- brief: "Led end-to-end GCP→AWS migration of the Rizee SaaS platform serving 5,000+ daily users.",
+ ts: "Apr 2022", end: "May 2022",
+ brief: "Led a GCP → AWS migration for a platform with 5,000+ daily users.",
  bullets: [
- "Owned end-to-end GCP→AWS re-architecture using EC2, S3, RDS Multi-AZ + CloudWatch; resource optimization → −30% operational cost",
- "Deployed ML inference pipelines on AWS Lambda + SageMaker → −45% prediction latency for real-time serving at production scale",
- "Configured CloudWatch dashboards + alerting pipelines for high availability and rapid incident response",
+ "Led the GCP → AWS migration (EC2, S3, RDS, CloudWatch), cutting cost by 30%",
+ "Moved ML inference to SageMaker, cutting prediction latency by 45%",
  ],
- stack: ["AWS", "GCP", "EC2", "RDS", "Lambda", "SageMaker", "CloudWatch"],
+ stack: ["AWS", "GCP", "EC2", "RDS", "SageMaker", "CloudWatch"],
  metrics: [
- { k: "ops cost", v: "−30%" },
+ { k: "cost", v: "−30%" },
  { k: "latency", v: "−45%" },
  { k: "daily users", v: "5K+" },
  ],
@@ -88,17 +113,14 @@ window.PORTFOLIO.experiences = [
  {
  slug: "DRDO-21",
  role: "Research Intern",
- org: "DRDL · DRDO",
+ org: "DRDL, DRDO (Defence Research & Development Organisation)",
  loc: "Hyderabad, India",
- mode: "Internship · 3 mos",
- ts: "2021.07", end: "2021.09",
- class: "DEFENCE · RESEARCH",
- tier: "COMPLETED",
- brief: "Defence Research Lab, radar AI + Kalman filtering for airborne object classification.",
+ ts: "Jul 2021", end: "Sep 2021",
+ brief: "Radar data fusion and airborne-object classification for defence research.",
  bullets: [
- "Architected a radar data fusion pipeline using Python + Kalman filtering to resolve duplicate object detections across overlapping radar coverage, ensuring single-source tracking for surveillance systems",
- "Conducted research on AI classification models for identifying airborne object types from radar telemetry data in national defence contexts",
+ "Built a Kalman-filter radar data-fusion pipeline that merged tracks and removed duplicate detections",
+ "Researched ML models for classifying airborne objects from radar data",
  ],
- stack: ["Python", "Kalman Filter", "Radar DSP", "ML Classification"],
+ stack: ["Python", "Kalman Filter", "Signal Processing", "ML"],
  },
 ];
