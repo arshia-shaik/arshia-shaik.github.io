@@ -937,128 +937,80 @@ function Contact({ onPresent }) {
 /* =================================================================== */
 /* PRESENT MODE, full-screen slides built from the same data */
 /* =================================================================== */
-function SlideProject({ p }) {
+/* Present mode = a project showcase for anyone: plain words, one simple
+   layout per project. Text lives in data/showcase.js. */
+const deckGo = (n) => window.dispatchEvent(new CustomEvent("deck-go", { detail: n }));
+const plainSteps = (sc) => sc.steps.map(([k, v], i) => ({ k, v, hl: i === sc.hl }));
+
+function ShowcaseSlide({ sc, p, idx, total }) {
  return (
- <div className="s-proj-wrap">
- <div className="s-proj">
- <div className="s-proj-copy">
- <div className="s-kicker mono">{p.tag}</div>
- <h2 className="s-title">{p.title[0]} <em>{p.title[1]}</em></h2>
- <span className="badge">{p.status}</span>
- <p className="s-lede">{p.blurb}</p>
- <div className="metrics">{p.metrics.map((m) => <div className="metric" key={m.k}><span className="metric-v">{m.v}</span><span className="metric-k mono">{m.k}</span></div>)}</div>
+ <div className="sc">
+ <div className="sc-top mono"><span className="sc-no">Project {String(idx + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span><span>{sc.cat}</span></div>
+ <div className="sc-main">
+ <div className="sc-media"><ProjectCover p={p} /></div>
+ <div className="sc-copy">
+ <h2 className="sc-title">{sc.name || p.title[0]}</h2>
+ <p className="sc-one">{sc.oneLine}</p>
+ <dl className="sc-rows">
+ <div><dt className="mono">The problem</dt><dd>{sc.problem}</dd></div>
+ <div><dt className="mono">What I built</dt><dd>{sc.built}</dd></div>
+ <div className="res"><dt className="mono">Result</dt><dd>{sc.result}</dd></div>
+ </dl>
  </div>
- <div className="s-proj-media"><ProjectCover p={p} /></div>
  </div>
- {p.flow && <div className="s-how"><span className="s-how-h mono">How it works</span><Flow steps={p.flow} fig={`FIG · ${slug(p)}_pipeline`} /></div>}
+ <Flow steps={plainSteps(sc)} fig={`how it works · ${(sc.name || p.title[0]).toLowerCase()}`} />
  </div>
  );
 }
 
-/* The deck is deliberately short: no bio (that's the spoken intro), just the
-   design pattern, the three flagship systems, the evidence, and what's live. */
-const PATTERN_COLS = ["Handoff", "Paper Storm", "Exam Room", "The Trial Room"];
-const PATTERN = [
- ["Grounded", "every fact keeps its source", ["document + character span", "cited source lines", "exact sentence + second", "confidence per field"]],
- ["Flags, not guesses", "conflicts surfaced, not smoothed over", ["med conflicts, allergies, missed follow-ups", "providers disagree (50 vs 67 lbs), missing records", "corrections, contradictions, asymmetry", "allergy, interaction, dosage, vitals, age"]],
- ["Verified", "checked before anyone reads it", ["judge model drops unproven sentences", "drops untraceable sentences (6 of 71)", "verbatim in source, or dropped", "abstains below 0.75 instead of guessing"]],
- ["Human decides", "the system never has the last word", ["uncertain matches go to a person", "physician decides impairment & causation", "physician confirms and signs", "flagged cases go to a reviewer"]],
- ["Measured", "synthetic evals, adversarial on purpose", ["125/127 planted errors caught", "183/183 planted falsehoods caught", "60/60 findings · 16/16 probes", "19/19 cases, many adversarial"]],
-];
-const PROOF_WALL = [
- ["0", "false patient merges", "Handoff · held-out test"],
- ["125/127", "planted errors caught", "Handoff · fact-checker"],
- ["183/183", "planted falsehoods caught", "Paper Storm · verifier"],
- ["98.7%", "page-type accuracy", "Paper Storm · 6,407 scanned pages"],
- ["60/60", "findings correct, ~1 ms per exam", "Exam Room · on-device"],
- ["0.124", "calibration error, under-confident", "Trial Room · measured, not assumed"],
- ["0.705", "readmission AUROC; simple model beat GBM + transformer", "Handoff · held-out"],
- ["−50%", "fairness disparity, no accuracy loss", "Clinical LLMs · MIMIC-III"],
-];
-
 function buildSlides() {
  const h = P.hero;
- const keck = P.experiences.find((e) => e.slug === "KECK-25");
- const now = P.experiences.find((e) => e.current);
- const byName = (name) => P.projects.find((p) => p.title[0] === name);
+ const SC = P.showcase;
+ const items = SC.projects.map((sc) => ({ sc, p: projectById(sc.n) })).filter((x) => x.p);
  const S = [];
 
- S.push({ label: "AI that has to be right", node: (
- <div className="s-center s-open">
- <div className="s-kicker mono">Arshia Shaik · AI/ML engineer · healthcare AI</div>
- <h1 className="s-name">AI that has to <em>be right.</em></h1>
- <p className="s-lede">Four healthcare systems where <b>the model drafts</b>, <b>the system proves</b>, and <b>a human decides</b>.</p>
- <div className="s-open-tags mono">{PATTERN_COLS.map((c, i) => <span key={c} style={{ "--i": i }}>{c}</span>)}</div>
+ S.push({ label: "Hi, I'm Arshia", node: (
+ <div className="s-hello">
+ <img src={h.portrait} alt="" className="s-portrait" />
+ <div>
+ <div className="s-kicker mono">Arshia Shaik · AI/ML engineer</div>
+ <h1 className="s-name">{SC.title.split(" ").slice(0, -1).join(" ")} <em>{SC.title.split(" ").slice(-1)}</em></h1>
+ <p className="s-lede">{SC.intro}</p>
+ <div className="mono dim">{items.length} projects · press → to start</div>
+ </div>
  </div>
  )});
 
- S.push({ label: "The pattern", node: (
+ S.push({ label: "What I'll show you", node: (
  <div className="s-center">
- <div className="s-kicker mono">The design rule behind all four</div>
- <h2 className="s-title">One pattern, <em>four builds.</em></h2>
- <div className="s-pattern" role="table">
- <div className="sp-row sp-head" role="row">
- <span />
- {PATTERN_COLS.map((c) => <span className="mono" key={c} role="columnheader">{c}</span>)}
- </div>
- {PATTERN.map(([k, sub, cells], r) => (
- <div className="sp-row" role="row" key={k} style={{ "--r": r }}>
- <span className="sp-k" role="rowheader"><b>{String(r + 1).padStart(2, "0")} · {k}</b><i>{sub}</i></span>
- {cells.map((c, ci) => <span className="sp-c" role="cell" key={ci}>{c}</span>)}
- </div>
+ <div className="s-kicker mono">What I'll show you</div>
+ <h2 className="s-title">{items.length} projects, <em>in plain words.</em></h2>
+ <div className="s-index">
+ {items.map(({ sc, p }, i) => (
+ <button key={p.n} className="si-card" style={{ "--i": i }} onClick={() => deckGo(i + 2)}>
+ <div className="si-media"><ProjectCover p={p} /></div>
+ <span className="mono dim">{String(i + 1).padStart(2, "0")} · {sc.cat}</span>
+ <b>{sc.name || p.title[0]}</b>
+ <span className="si-one">{sc.oneLine}</span>
+ </button>
  ))}
  </div>
  </div>
  )});
 
- ["Handoff", "Paper Storm", "Exam Room"].forEach((n) => {
- const p = byName(n);
- if (p) S.push({ label: p.title[0], node: <SlideProject p={p} /> });
- });
+ items.forEach(({ sc, p }, i) => S.push({ label: sc.name || p.title[0], node: <ShowcaseSlide sc={sc} p={p} idx={i} total={items.length} /> }));
 
- S.push({ label: "Evaluated, not asserted", node: (
- <div className="s-center">
- <div className="s-kicker mono">Evidence</div>
- <h2 className="s-title">Evaluated, <em>not asserted.</em></h2>
- <div className="s-wall">
- {PROOF_WALL.map(([v, k, src], i) => (
- <div className="sw-card" key={i} style={{ "--i": i }}>
- <span className="sw-v">{v}</span>
- <span className="sw-k">{k}</span>
- <span className="sw-s mono">{src}</span>
- </div>
- ))}
- </div>
- <div className="mono dim s-foot">Synthetic data unless noted. Each number comes from that project's own evaluation run.</div>
- </div>
- )});
-
- S.push({ label: "Shipped + next", node: (
- <div className="s-center s-duo">
- <div className="s-kicker mono">Shipped, and what's next</div>
- <h2 className="s-title">Shipped into a hospital. <em>Now researching what agents learn.</em></h2>
- <div className="duo-row">
- <div className="duo-h"><b>Keck Medicine of USC</b><span className="mono dim">{keck.ts} – {keck.end} · RAG tool adopted by clinical staff, replaced a manual workflow</span></div>
- <Flow steps={KECK_FLOW} fig="deployed · keck_rag_pipeline" />
- </div>
- <div className="duo-row">
- <div className="duo-h"><b>Agent learning research, USC</b><span className="mono dim">{now.ts} – now · can a frozen model reproduce what an agent learned from its description alone?</span></div>
- <Flow steps={RESEARCH_FLOW} fig="in progress · frozen_decoder_eval" />
- </div>
- </div>
- )});
-
- S.push({ label: "See one live", node: (
+ const tryLive = P.projects.filter((p) => p.demo);
+ S.push({ label: "Try one yourself", node: (
  <div className="s-center s-close">
- <div className="s-kicker mono">Thank you</div>
- <h2 className="s-name">Want to see <em>one live?</em></h2>
+ <div className="s-kicker mono">Thanks for watching</div>
+ <h2 className="s-name">Try one <em>yourself.</em></h2>
  <div className="s-live">
- {P.projects.filter((p) => p.demo && ["Exam Room", "Paper Storm"].includes(p.title[0])).map((p) => (
+ {tryLive.map((p) => (
  <a key={p.n} href={p.demo} target="_blank" rel="noopener" className="live-item">
- <b>{p.title[0]}</b><span className="mono dim">{p.demo.replace("https://", "")}</span><span aria-hidden="true">↗</span>
+ <b>{p.title[0]}</b><span className="mono dim">{p.demoLabel && p.demoLabel !== "Live demo" ? p.demoLabel : p.demo.replace("https://", "")}</span><span aria-hidden="true">↗</span>
  </a>
  ))}
- <div className="live-item static"><b>Handoff · The Trial Room</b><span className="mono dim">walkthrough on request · code available on request</span></div>
  </div>
  <p className="s-lede mono">{h.email}</p>
  <div className="mono dim">arshia-shaik.github.io · linkedin.com/in/arshiamubiasshaik</div>
@@ -1077,6 +1029,11 @@ function Present({ onExit }) {
  const go = useCallback((n) => setI((cur) => Math.min(slides.length - 1, Math.max(0, typeof n === "function" ? n(cur) : n))), [slides.length]);
 
  useEffect(() => { history.replaceState(null, "", `#present-${i + 1}`); }, [i]);
+ useEffect(() => {
+ const f = (e) => go(e.detail);
+ window.addEventListener("deck-go", f);
+ return () => window.removeEventListener("deck-go", f);
+ }, [go]);
  useEffect(() => {
  const k = (e) => {
  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go((c) => c + 1); }
